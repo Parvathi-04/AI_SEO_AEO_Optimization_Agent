@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>AI SEO & AEO Optimization Agent</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-900 text-white p-6 min-h-screen">
+  <h1 class="text-3xl font-bold text-green-400 mb-6">🤖 AI-Powered SEO & AEO Optimization Agent</h1>
+
+  <div class="bg-gray-800 p-6 rounded-lg mb-6">
+    <label class="block mb-2 text-gray-300">Enter Website URL:</label>
+    <input id="urlInput" type="url" placeholder="https://example.com"
+           class="p-3 w-full rounded bg-gray-700 border border-gray-600">
+    <button id="optimizeBtn" class="mt-4 bg-green-400 hover:bg-green-500 text-black px-6 py-3 rounded font-semibold">
+      Execute Real-Time Optimization
+    </button>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <div>
+      <h2 class="text-xl font-semibold mb-3 text-yellow-400">Detected Issues & Auto-Fix</h2>
+      <div class="bg-gray-800 p-4 rounded">
+        <p class="mb-2"><strong>Detected Issues:</strong></p>
+        <pre id="issues" class="bg-gray-700 p-3 rounded overflow-auto h-40"></pre>
+        <p class="mt-4 mb-2"><strong>AI Auto-Fix Optimization:</strong></p>
+        <pre id="autofix" class="bg-gray-700 p-3 rounded overflow-auto h-40"></pre>
+      </div>
+    </div>
+
+    <div>
+      <h2 class="text-xl font-semibold mb-3 text-blue-400">Performance Comparison</h2>
+      <canvas id="scoreChart"></canvas>
+      <p id="improvementText" class="mt-4 text-center text-lg font-semibold"></p>
+
+      <!-- 📊 Added SEO & AEO Table -->
+      <div class="mt-6">
+        <table class="w-full text-center border border-gray-600 rounded-lg">
+          <thead class="bg-gray-700">
+            <tr>
+              <th class="p-2 border border-gray-600">Metric</th>
+              <th class="p-2 border border-gray-600">Before</th>
+              <th class="p-2 border border-gray-600">After</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-2 border border-gray-600 text-yellow-400 font-semibold">SEO Score</td>
+              <td id="seoBefore" class="p-2 border border-gray-600">-</td>
+              <td id="seoAfter" class="p-2 border border-gray-600">-</td>
+            </tr>
+            <tr>
+              <td class="p-2 border border-gray-600 text-pink-400 font-semibold">AEO Score</td>
+              <td id="aeoBefore" class="p-2 border border-gray-600">-</td>
+              <td id="aeoAfter" class="p-2 border border-gray-600">-</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
